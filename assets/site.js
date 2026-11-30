@@ -324,9 +324,28 @@
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         links.forEach(a => a.classList.toggle("active", a.getAttribute("href") === `#${entry.target.id}`));
+        // On phones, slide the menu so the current section's link is visible
+        const current = links.find(a => a.classList.contains("active"));
+        const menu = document.querySelector(".menu");
+        if (current && menu.scrollWidth > menu.clientWidth) {
+          menu.scrollTo({ left: current.offsetLeft - menu.offsetLeft - 16 });
+        }
       }
     }, { rootMargin: "-45% 0px -50% 0px" });
     links.forEach(a => { const s = byId(a.getAttribute("href").slice(1)); if (s) watcher.observe(s); });
+  }
+
+  // Phones: fade the menu's edges when more items are hidden off-screen
+  function showMenuOverflowHint() {
+    const menu = document.querySelector(".menu");
+    if (!menu) return;
+    const update = () => {
+      menu.classList.toggle("more-left", menu.scrollLeft > 4);
+      menu.classList.toggle("more-right", menu.scrollLeft + menu.clientWidth < menu.scrollWidth - 4);
+    };
+    menu.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
   }
 
   function renderFooter(c, lastModified) {
@@ -350,6 +369,7 @@
       const myNames = content.my_names || [content.name];
 
       for (const el of document.querySelectorAll("[data-cv]")) el.href = content.cv;
+      showMenuOverflowHint();
       renderFooter(content, contentFile.modified);
 
       if (document.body.dataset.page === "home") {

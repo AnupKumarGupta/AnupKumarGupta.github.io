@@ -219,7 +219,7 @@ details.more[open] > summary::before { transform: rotate(90deg); }
   background: var(--surface);
   color: var(--muted);
   font-style: normal;
-  font-size: .72rem;
+  font-size: .75rem;
   font-weight: 600;
   letter-spacing: .03em;
   text-transform: uppercase;
@@ -318,6 +318,27 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; a
   .intro h1 { font-size: 1.85rem; }
   .dated > li, .dated.wide > li { grid-template-columns: 1fr; gap: 0; }
   .dated .date { order: 2; font-size: .82rem; }
+
+  /* Menu: fade at the edges that have more items, so visitors know to swipe */
+  .menu { scroll-behavior: smooth; }
+  .menu.more-right { -webkit-mask-image: linear-gradient(to right, #000 80%, transparent); mask-image: linear-gradient(to right, #000 80%, transparent); }
+  .menu.more-left  { -webkit-mask-image: linear-gradient(to left,  #000 80%, transparent); mask-image: linear-gradient(to left,  #000 80%, transparent); }
+  .menu.more-left.more-right {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 15%, #000 80%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 15%, #000 80%, transparent);
+  }
+
+  /* Bigger touch targets (about 40–44 px tall) */
+  .menu a { padding: .7rem 0; }
+  .theme-toggle { width: 2.6rem; height: 2.6rem; }
+  .link-list a, .link-list button { padding: .7rem .9rem; }
+  .pub-buttons { gap: .5rem; }
+  .pub-buttons a, .pub-buttons button { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 .9rem; font-size: .85rem; }
+  .filters button { min-height: 2.5rem; }
+  .toolbar input[type="search"] { min-height: 2.75rem; font-size: 1rem; }
+  .footer-icons { gap: .4rem; }
+  .footer-icons a { padding: .7rem; }
+  details.more > summary { padding: .6rem 0; }
 }
 
 /* ---------- Printing ---------- */
