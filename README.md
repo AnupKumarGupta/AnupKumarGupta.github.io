@@ -9,7 +9,7 @@ A plain HTML/CSS site (no Jekyll, no build step). GitHub Pages serves the files 
 | Bio, news, experience, teaching, talks, honors | `content.yml`              |
 | Publications                                 | `publications.bib`           |
 | CV                                           | replace `files/Anup_Kumar_Gupta_CV.pdf` |
-| Photo                                        | replace `images/profile.jpg` (square, ~400×400) |
+| Photo                                        | replace `images/anup-kumar-gupta.jpg` (square, about 600×600). Keep the descriptive file name; it helps image search |
 
 You can edit everything in GitHub's web editor (press `.` on the repo page, or click the pencil icon on a file). Commit, and the site updates within a minute or two.
 
