@@ -89,7 +89,7 @@
 
   function renderIntro(c) {
     const photo = byId("photo");
-    if (photo && c.photo) { photo.src = c.photo; photo.alt = `Photo of ${c.name}`; }
+    if (photo && c.photo) { photo.src = c.photo; photo.alt = c.photo_alt || `Photo of ${c.name}`; }
 
     fill("name", escapeHtml(`${c.prefix ? c.prefix + " " : ""}${c.name}`));
     fill("tagline", markdown(c.tagline || "") +

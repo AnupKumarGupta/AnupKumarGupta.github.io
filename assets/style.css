@@ -99,7 +99,7 @@ strong { font-weight: 600; }
   height: 11rem;
   border-radius: 50%;
   object-fit: cover;
-  object-position: 60% 30%;
+  object-position: center;
   border: 3px solid var(--paper);
   box-shadow: 0 0 0 2px var(--main);
 }
