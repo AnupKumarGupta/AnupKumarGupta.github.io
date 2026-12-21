@@ -53,6 +53,10 @@ interests:
 news:
   - date: New
     text: Joined the [American University of Sharjah](https://www.aus.edu/) as a Postdoctoral Researcher.
+  - date: Dec 2026
+    text: Our paper on neonatal pain detection using remote photoplethysmography was accepted at **IEEE FG 2027**.
+  - date: Dec 2026
+    text: Our paper on training-free inverse rPPG for physiologically modulating real and synthetic face videos was accepted in **IEEE Signal Processing Letters**.
   - date: Oct 2026
     text: Recognised as a **Top Reviewer** at NeurIPS 2026 (Datasets & Benchmarks Track).
   - date: May 2026
